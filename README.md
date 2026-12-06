@@ -1,6 +1,6 @@
 # Receitas Fit
 
-Site de conteúdo em [Astro](https://astro.build) (estático) com receitas fit, sucos, suplementos, sobre e contato. SEO completo e dados estruturados (JSON-LD).
+Site de conteúdo em [Astro](https://astro.build) (estático) com receitas fit, sucos, suplementos e sobre. SEO completo e dados estruturados (JSON-LD).
 
 ## Comandos
 
@@ -14,10 +14,8 @@ node scripts/gen-images.mjs   # regenera as imagens ilustrativas
 
 ## Antes de publicar
 
-- Troque a URL `https://receitasfit.pages.dev` em `astro.config.mjs`, `src/config.ts` e `public/robots.txt` pelo endereço definitivo.
-- Troque o e-mail de exemplo `contato@receitasfit.com.br` em `src/config.ts`.
+- Se adotar um domínio próprio, troque a URL `https://receitasfit-362.pages.dev` em `astro.config.mjs`, `src/config.ts` e `public/robots.txt`.
 - Substitua as imagens ilustrativas em `public/img/` por fotos reais (mesmos nomes de arquivo).
-- Configure o envio do formulário em `functions/api/contato.js` (hoje é um rascunho que não envia e-mail).
 
 ## Cloudflare Pages
 

@@ -16,7 +16,6 @@ export const organization = () => ({
   name: SITE.name,
   url: abs('/'),
   logo: { '@type': 'ImageObject', url: abs(SITE.logo), width: 512, height: 512 },
-  email: SITE.email,
 });
 
 export const website = () => ({

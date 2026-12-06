@@ -6,8 +6,6 @@ export const SITE = {
   lang: 'pt-BR',
   description:
     'Receitas fit práticas e saborosas, sucos naturais e guias de suplementação para uma alimentação equilibrada no dia a dia.',
-  // E-mail de exemplo: substitua pelo e-mail real do projeto.
-  email: 'contato@receitasfit.com.br',
   themeColor: '#2f7d4f',
   defaultImage: '/img/og-default.png',
   logo: '/img/logo.png',
@@ -19,7 +17,6 @@ export const NAV = [
   { href: '/sucos/', label: 'Sucos' },
   { href: '/suplementos/', label: 'Suplementos' },
   { href: '/sobre/', label: 'Sobre' },
-  { href: '/fale-conosco/', label: 'Fale Conosco' },
 ];
 
 export const AVISO_SAUDE =
