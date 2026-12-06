@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://receitasfit.pages.dev/sitemap-index.xml
+Sitemap: https://receitasfit-362.pages.dev/sitemap-index.xml

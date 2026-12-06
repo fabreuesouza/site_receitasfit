@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Receitas Fit',
   // Mantenha igual ao `site` em astro.config.mjs
-  url: 'https://receitasfit.pages.dev',
+  url: 'https://receitasfit-362.pages.dev',
   locale: 'pt_BR',
   lang: 'pt-BR',
   description:
