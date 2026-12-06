@@ -1,0 +1,22 @@
+---
+import { NAV, SITE, AVISO_SAUDE } from '../config';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <strong>{SITE.name}</strong>
+        <p>{SITE.description}</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <ul>
+          {NAV.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <p class="aviso">{AVISO_SAUDE}</p>
+    <p class="copy">© {year} {SITE.name}. Todos os direitos reservados.</p>
+  </div>
+</footer>

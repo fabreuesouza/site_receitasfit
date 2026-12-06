@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { webPage } from '../lib/schema';
+import { AVISO_SAUDE } from '../config';
+
+const title = 'Sobre o Receitas Fit';
+const description =
+  'Conheça o Receitas Fit: um site de conteúdo com receitas saudáveis, sucos naturais e informações sobre suplementos, escrito de forma clara e responsável.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/sobre/"
+  crumbs={[{ name: 'Sobre', path: '/sobre/' }]}
+  schemas={[webPage('AboutPage', title, description, '/sobre/')]}
+>
+  <div class="container prose">
+    <h1>Sobre o Receitas Fit</h1>
+    <p class="lead">
+      O Receitas Fit nasceu para mostrar que comer bem não precisa ser caro, demorado ou cheio de regras.
+    </p>
+    <h2>Nossa proposta</h2>
+    <p>
+      Reunimos receitas simples, com ingredientes fáceis de encontrar, e explicamos cada passo de forma
+      objetiva. Também publicamos sucos naturais e guias informativos sobre suplementos, sempre com
+      linguagem clara e sem promessas milagrosas.
+    </p>
+    <h2>Como produzimos o conteúdo</h2>
+    <ul>
+      <li>Receitas pensadas para o dia a dia, com tempo de preparo e rendimento informados.</li>
+      <li>Informação nutricional estimada por porção, que pode variar conforme marcas e medidas.</li>
+      <li>Conteúdo sobre suplementos de caráter geral, sem indicar doses ou tratamentos.</li>
+    </ul>
+    <h2>Compromisso com a responsabilidade</h2>
+    <p class="notice">{AVISO_SAUDE}</p>
+    <p>
+      Quer sugerir uma receita ou corrigir uma informação? <a href="/fale-conosco/">Fale conosco</a>.
+    </p>
+  </div>
+</BaseLayout>

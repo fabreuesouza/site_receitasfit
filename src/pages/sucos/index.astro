@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecipeCard from '../../components/RecipeCard.astro';
+import { sucos } from '../../data/sucos';
+import { webPage, itemList } from '../../lib/schema';
+
+const title = 'Sucos naturais: receitas fáceis e refrescantes';
+const description =
+  'Receitas de sucos naturais com frutas, legumes e ervas, sem açúcar adicionado, com modo de preparo e informação nutricional.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/sucos/"
+  crumbs={[{ name: 'Sucos', path: '/sucos/' }]}
+  schemas={[
+    webPage('CollectionPage', title, description, '/sucos/'),
+    itemList('Sucos naturais', sucos.map((s) => ({ name: s.titulo, path: `/sucos/${s.slug}/` }))),
+  ]}
+>
+  <div class="container page-head">
+    <h1>Sucos naturais</h1>
+    <p class="lead">
+      Bebidas simples para variar a rotina. Sucos não substituem frutas e legumes inteiros nem refeições
+      completas, e funcionam melhor como parte de uma alimentação variada.
+    </p>
+  </div>
+  <section class="block container">
+    <div class="grid">{sucos.map((s) => <RecipeCard item={s} base="sucos" />)}</div>
+  </section>
+</BaseLayout>

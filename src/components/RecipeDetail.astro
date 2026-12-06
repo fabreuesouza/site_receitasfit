@@ -1,0 +1,60 @@
+---
+import type { Receita } from '../data/receitas';
+import { AVISO_SAUDE } from '../config';
+interface Props { item: Receita; }
+const { item } = Astro.props;
+const total = item.prepMin + item.cozimentoMin;
+const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+const n = item.nutricao;
+---
+
+<article class="container recipe">
+  <header>
+    <span class="tag">{item.categoria}</span>
+    <h1>{item.titulo}</h1>
+    <p class="lead">{item.descricao}</p>
+    <p class="meta">Publicado em <time datetime={item.publicado}>{fmt(item.publicado)}</time></p>
+  </header>
+
+  <img class="hero" src={item.imagem} alt={item.titulo} width="1200" height="800" fetchpriority="high" />
+
+  <ul class="facts" aria-label="Resumo">
+    <li><strong>Preparo</strong>{item.prepMin} min</li>
+    {item.cozimentoMin > 0 && <li><strong>Cozimento</strong>{item.cozimentoMin} min</li>}
+    <li><strong>Total</strong>{total} min</li>
+    <li><strong>Rendimento</strong>{item.rendimento}</li>
+    <li><strong>Dificuldade</strong>{item.dificuldade}</li>
+  </ul>
+
+  <div class="two">
+    <section>
+      <h2>Ingredientes</h2>
+      <ul class="ingredients">{item.ingredientes.map((i) => <li>{i}</li>)}</ul>
+    </section>
+    <section>
+      <h2>Informação nutricional (por porção)</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Calorias</th><td>{n.calorias} kcal</td></tr>
+          <tr><th scope="row">Proteínas</th><td>{n.proteina} g</td></tr>
+          <tr><th scope="row">Carboidratos</th><td>{n.carboidrato} g</td></tr>
+          <tr><th scope="row">Gorduras</th><td>{n.gordura} g</td></tr>
+          <tr><th scope="row">Fibras</th><td>{n.fibra} g</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Valores aproximados, calculados por estimativa. Podem variar conforme marcas e medidas.</p>
+    </section>
+  </div>
+
+  <section>
+    <h2>Modo de preparo</h2>
+    <ol class="steps">{item.modoDePreparo.map((s) => <li>{s}</li>)}</ol>
+  </section>
+
+  <section>
+    <h2>Dicas</h2>
+    <ul>{item.dicas.map((d) => <li>{d}</li>)}</ul>
+  </section>
+
+  <p class="notice">{AVISO_SAUDE}</p>
+</article>

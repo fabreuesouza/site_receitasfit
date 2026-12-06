@@ -1,0 +1,18 @@
+---
+import type { Receita } from '../data/receitas';
+interface Props { item: Receita; base: 'receitas' | 'sucos'; }
+const { item, base } = Astro.props;
+const total = item.prepMin + item.cozimentoMin;
+---
+
+<article class="card">
+  <a href={`/${base}/${item.slug}/`}>
+    <img src={item.imagem} alt={item.titulo} width="600" height="400" loading="lazy" decoding="async" />
+    <div class="card-body">
+      <span class="tag">{item.categoria}</span>
+      <h3>{item.titulo}</h3>
+      <p>{item.descricao}</p>
+      <p class="meta">{total} min · {item.nutricao.calorias} kcal/porção</p>
+    </div>
+  </a>
+</article>

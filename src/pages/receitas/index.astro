@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecipeCard from '../../components/RecipeCard.astro';
+import { receitas, categoriasReceitas } from '../../data/receitas';
+import { webPage, itemList } from '../../lib/schema';
+
+const title = 'Receitas Fit: café da manhã, almoço, lanche e jantar';
+const description =
+  'Coleção de receitas fit fáceis, com ingredientes simples, modo de preparo passo a passo e informação nutricional por porção.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/receitas/"
+  crumbs={[{ name: 'Receitas', path: '/receitas/' }]}
+  schemas={[
+    webPage('CollectionPage', title, description, '/receitas/'),
+    itemList('Receitas fit', receitas.map((r) => ({ name: r.titulo, path: `/receitas/${r.slug}/` }))),
+  ]}
+>
+  <div class="container page-head">
+    <h1>Receitas fit</h1>
+    <p class="lead">Receitas práticas para todas as refeições do dia, com tempo de preparo e calorias por porção.</p>
+  </div>
+  {categoriasReceitas.map((cat) => {
+    const lista = receitas.filter((r) => r.categoria === cat);
+    return lista.length > 0 && (
+      <section class="block container">
+        <h2>{cat}</h2>
+        <div class="grid">{lista.map((r) => <RecipeCard item={r} base="receitas" />)}</div>
+      </section>
+    );
+  })}
+</BaseLayout>

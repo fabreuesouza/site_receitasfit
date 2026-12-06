@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config';
+import { organization, website, breadcrumb } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  published?: string;
+  /** Trilha de navegação (sem o item "Início", que é adicionado automaticamente). */
+  crumbs?: { name: string; path: string }[];
+  /** Blocos JSON-LD adicionais da página. */
+  schemas?: object[];
+}
+const { crumbs = [], schemas = [], ...seo } = Astro.props;
+const trail = [{ name: 'Início', path: '/' }, ...crumbs];
+const graph = [organization(), website(), ...(crumbs.length ? [breadcrumb(trail)] : []), ...schemas];
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO {...seo} />
+    {graph.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <Header current={seo.path} />
+    <main id="conteudo">
+      {crumbs.length > 0 && <Breadcrumbs items={trail} />}
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

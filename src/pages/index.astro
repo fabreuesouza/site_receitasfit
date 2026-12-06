@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RecipeCard from '../components/RecipeCard.astro';
+import { receitas } from '../data/receitas';
+import { sucos } from '../data/sucos';
+import { webPage, itemList } from '../lib/schema';
+
+const title = 'Receitas Fit: receitas saudáveis, sucos naturais e suplementos';
+const description =
+  'Receitas fit fáceis e saborosas, sucos naturais e guias sobre suplementos para manter uma alimentação equilibrada no seu dia a dia.';
+const destaque = receitas.slice(0, 3);
+const destaqueSucos = sucos.slice(0, 3);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/"
+  schemas={[
+    webPage('WebPage', title, description, '/'),
+    itemList('Receitas em destaque', destaque.map((r) => ({ name: r.titulo, path: `/receitas/${r.slug}/` }))),
+  ]}
+>
+  <section class="hero-home">
+    <div class="container">
+      <div>
+        <h1>Comer bem pode ser simples e saboroso</h1>
+        <p>
+          Receitas fit práticas, sucos naturais e informações claras sobre suplementos, para você montar
+          uma rotina alimentar equilibrada sem complicação.
+        </p>
+        <p>
+          <a class="btn" href="/receitas/">Ver receitas</a>
+          <a class="btn alt" href="/sucos/">Ver sucos</a>
+        </p>
+      </div>
+      <img src="/img/receitas/frango-grelhado-com-legumes-assados.jpg" alt="Prato fit com frango grelhado e legumes" width="1200" height="800" fetchpriority="high" style="border-radius:14px" />
+    </div>
+  </section>
+
+  <section class="block container">
+    <h2>Receitas em destaque</h2>
+    <p class="lead">Opções para o café da manhã, o almoço, o lanche e o jantar, com informação nutricional estimada.</p>
+    <div class="grid">{destaque.map((r) => <RecipeCard item={r} base="receitas" />)}</div>
+    <p class="more"><a href="/receitas/">Ver todas as receitas →</a></p>
+  </section>
+
+  <div class="band">
+    <section class="block container">
+      <h2>Sucos para o dia a dia</h2>
+      <p class="lead">Bebidas feitas com frutas, legumes e ervas, sem açúcar adicionado.</p>
+      <div class="grid">{destaqueSucos.map((s) => <RecipeCard item={s} base="sucos" />)}</div>
+      <p class="more"><a href="/sucos/">Ver todos os sucos →</a></p>
+    </section>
+  </div>
+
+  <section class="block container">
+    <h2>Suplementos: informação antes da compra</h2>
+    <p class="lead">
+      Entenda o que são os suplementos mais citados, quando podem fazer sentido e por que a orientação de
+      um profissional de saúde é indispensável.
+    </p>
+    <p><a class="btn" href="/suplementos/">Ler o guia</a></p>
+  </section>
+</BaseLayout>

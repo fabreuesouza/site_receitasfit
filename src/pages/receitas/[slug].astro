@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecipeDetail from '../../components/RecipeDetail.astro';
+import { receitas } from '../../data/receitas';
+import { recipe } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return receitas.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+const path = `/receitas/${item.slug}/`;
+---
+
+<BaseLayout
+  title={item.titulo}
+  description={item.descricao}
+  path={path}
+  image={item.imagem}
+  type="article"
+  published={item.publicado}
+  crumbs={[
+    { name: 'Receitas', path: '/receitas/' },
+    { name: item.titulo, path },
+  ]}
+  schemas={[recipe(item, path)]}
+>
+  <RecipeDetail item={item} />
+</BaseLayout>

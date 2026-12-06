@@ -1,0 +1,10 @@
+{
+  "name": "Receitas Fit",
+  "short_name": "Receitas Fit",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#2f7d4f",
+  "icons": [{ "src": "/img/logo.png", "sizes": "512x512", "type": "image/png" }]
+}
