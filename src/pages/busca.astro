@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Buscar receitas e sucos';
+const description = 'Busque receitas fit e sucos naturais por ingrediente, tipo, calorias e tempo de preparo.';
+---
+
+<BaseLayout title={title} description={description} path="/busca/" noindex crumbs={[{ name: 'Buscar', path: '/busca/' }]}>
+  <div class="container page-head">
+    <h1>Buscar receitas e sucos</h1>
+    <p class="lead">Encontre uma receita por ingrediente, tipo, calorias ou tempo de preparo.</p>
+
+    <!-- WebMCP (API declarativa): agentes de IA do navegador podem preencher e enviar este formulário.
+         Em navegadores sem suporte, os atributos tool* são ignorados e o formulário funciona normalmente.
+         A busca é somente leitura, por isso toolautosubmit é seguro aqui. -->
+    <form
+      id="busca"
+      role="search"
+      method="get"
+      action="/busca/"
+      toolname="search-recipes"
+      tooldescription="Busca receitas fit e sucos naturais do Receitas Fit e mostra os resultados na página."
+      toolautosubmit
+    >
+      <label>Palavras-chave
+        <input type="search" name="q" autocomplete="off" placeholder="ex.: frango, banana, abacaxi"
+          toolparamdescription="Palavras-chave como ingrediente, refeição ou tipo de preparo. Pode ficar vazio." />
+      </label>
+      <label>Tipo
+        <select name="tipo" toolparamdescription="Restringe os resultados a receitas ou a sucos.">
+          <option value="todos">Receitas e sucos</option>
+          <option value="receita">Somente receitas</option>
+          <option value="suco">Somente sucos</option>
+        </select>
+      </label>
+      <label>Calorias máximas por porção
+        <input type="number" name="kcal" min="0" step="10" inputmode="numeric"
+          toolparamdescription="Máximo de calorias por porção. Deixe vazio para não limitar." />
+      </label>
+      <label>Tempo máximo de preparo (minutos)
+        <input type="number" name="minutos" min="0" step="5" inputmode="numeric"
+          toolparamdescription="Tempo total máximo, em minutos. Deixe vazio para não limitar." />
+      </label>
+      <button class="btn" type="submit">Buscar</button>
+    </form>
+  </div>
+
+  <section class="block container" aria-live="polite">
+    <p id="status" class="small"></p>
+    <div id="resultados" class="grid"></div>
+    <noscript><p>A busca precisa de JavaScript. Veja as listas de <a href="/receitas/">receitas</a> e <a href="/sucos/">sucos</a>.</p></noscript>
+  </section>
+
+  <script is:inline src="/busca.js" defer></script>
+</BaseLayout>

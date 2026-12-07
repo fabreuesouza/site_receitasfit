@@ -17,6 +17,7 @@ export const NAV = [
   { href: '/sucos/', label: 'Sucos' },
   { href: '/suplementos/', label: 'Suplementos' },
   { href: '/sobre/', label: 'Sobre' },
+  { href: '/busca/', label: 'Buscar' },
 ];
 
 export const AVISO_SAUDE =

@@ -10,5 +10,6 @@ export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  // A busca é noindex: fora do sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/busca/') })],
 });

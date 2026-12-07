@@ -41,5 +41,8 @@ const graph = [organization(), website(), ...(crumbs.length ? [breadcrumb(trail)
       <slot />
     </main>
     <Footer />
+    <!-- WebMCP: ferramentas para agentes de IA do navegador (ignorado onde não há suporte). -->
+    <script is:inline src="/rf-search.js" defer></script>
+    <script is:inline src="/webmcp.js" defer></script>
   </body>
 </html>
