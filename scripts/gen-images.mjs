@@ -60,6 +60,11 @@ async function main() {
     const out = path.join(root, 'public/img', dir);
     fs.mkdirSync(out, { recursive: true });
     for (const it of await loadItems(file)) {
+      // Não sobrescreve imagens existentes (podem ser fotos reais). Use --force para regenerar tudo.
+      if (fs.existsSync(path.join(out, it.slug + '.jpg')) && !process.argv.includes('--force')) {
+        console.log('mantido', dir, it.slug);
+        continue;
+      }
       // Cores mais vivas: aumenta a saturação das ilustrações.
       await sharp(Buffer.from(foodSvg(it.titulo, it.cor, kind))).modulate({ saturation: 1.45, brightness: 1.02 }).jpeg({ quality: 82 }).toFile(path.join(out, it.slug + '.jpg'));
       console.log('ok', dir, it.slug);

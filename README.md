@@ -9,7 +9,7 @@ npm install
 npm run dev       # desenvolvimento
 npm run build     # gera ./dist
 npm run preview   # serve o build
-node scripts/gen-images.mjs   # regenera as imagens ilustrativas
+node scripts/gen-images.mjs   # gera só as imagens que faltam (--force regenera todas, inclusive fotos reais)
 ```
 
 ## Antes de publicar
