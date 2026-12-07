@@ -6,7 +6,7 @@ export const SITE = {
   lang: 'pt-BR',
   description:
     'Receitas fit práticas e saborosas, sucos naturais e guias de suplementação para uma alimentação equilibrada no dia a dia.',
-  themeColor: '#2f7d4f',
+  themeColor: '#138040',
   defaultImage: '/img/og-default.png',
   logo: '/img/logo.png',
 };

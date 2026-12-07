@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     out.replaceChildren();
     for (const i of items) {
       const card = el('article', 'card');
+      card.dataset.cat = i.categoria;
       const a = el('a');
       a.href = i.url;
       const img = el('img');
@@ -36,8 +37,10 @@ document.addEventListener('DOMContentLoaded', () => {
       img.height = 400;
       img.loading = 'lazy';
       const body = el('div', 'card-body');
+      const tag = el('span', 'tag', i.categoria);
+      tag.dataset.cat = i.categoria;
       body.append(
-        el('span', 'tag', i.categoria),
+        tag,
         el('h3', null, i.titulo),
         el('p', null, i.descricao),
         el('p', 'meta', `${i.tempoTotalMin} min · ${i.nutricaoPorPorcao.calorias} kcal/porção`),

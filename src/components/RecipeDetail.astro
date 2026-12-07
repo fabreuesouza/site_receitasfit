@@ -10,7 +10,7 @@ const n = item.nutricao;
 
 <article class="container recipe">
   <header>
-    <span class="tag">{item.categoria}</span>
+    <span class="tag" data-cat={item.categoria}>{item.categoria}</span>
     <h1>{item.titulo}</h1>
     <p class="lead">{item.descricao}</p>
     <p class="meta">Publicado em <time datetime={item.publicado}>{fmt(item.publicado)}</time></p>
